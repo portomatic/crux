@@ -729,7 +729,7 @@ jobs:
     name: apple (${{ matrix.example }})
     needs: changes
     if: needs.changes.outputs.apple != '[]'
-    runs-on: macos-26
+    runs-on: xcode-27
 
     env:
       BOLTFFI_OVERLAY: ${{ github.workspace }}/.github/boltffi-ci.toml
