@@ -6,7 +6,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## [0.19.0-rc0](https://github.com/redbadger/crux/compare/crux_time-v0.18.0...crux_time-v0.19.0-rc0) - 2026-12-16
+
+### 💥 Breaking Changes
+
+- **The `typegen` feature is removed**, together with the serde-based type
+  generation in `crux_core` 0.21. Enable this crate's `facet_typegen` feature
+  instead; the types it sends over the bridge already derive `Facet`. See
+  [Type generation](https://redbadger.github.io/crux/part-4/typegen.html).
+
+- **The types of `crux_time` are in the `crux_time` namespace.** The operations,
+  their outputs and the types in them are in this namespace. The types of the
+  deprecated enum API are in it too. Type generation makes one module for each
+  namespace, so a shell file that names one of these types must import the
+  module:
+
+  - Swift: the target `CruxTime`.
+  - Kotlin: the package `<package>.crux_time`.
+  - TypeScript: `shared_types/crux_time`.
+  - C#: the namespace `<Namespace>.CruxTime`.
+
+  Nothing changes on the wire. See
+  [Type generation](https://redbadger.github.io/crux/part-4/typegen.html)
+  ([#714](https://github.com/redbadger/crux/pull/714)).
 
 ### 🚀 Features
 
@@ -41,17 +63,6 @@ and this project adheres to
   still answer after a `ClearTimer` for its id. The core ignores that answer.
   The generated `EffectHandler` shows this doc on the method for each
   operation.
-
-## [0.19.0](https://github.com/redbadger/crux/compare/crux_time-v0.18.0...crux_time-v0.19.0) - 2026-09-06
-
-### 💥 Breaking Changes
-
-- **The `typegen` feature is removed**, together with the serde-based type
-  generation in `crux_core` 0.21. Enable this crate's `facet_typegen` feature
-  instead; the types it sends over the bridge already derive `Facet`. See
-  [Type generation](https://redbadger.github.io/crux/part-4/typegen.html).
-
-### 🚀 Features
 
 - **One type per time operation, in the new `crux_time::operation` module, and a
   `clock::Time` capability that sends them.** `TimeRequest` has one output type —

@@ -6,9 +6,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.21.0](https://github.com/redbadger/crux/compare/crux_http-v0.20.0...crux_http-v0.21.0) - 2026-09-06
+## [0.21.0-rc0](https://github.com/redbadger/crux/compare/crux_http-v0.20.0...crux_http-v0.21.0-rc0) - 2026-12-16
 
-### Added
+### 💥 Breaking Changes
+
+- **The `typegen` feature is removed**, together with the serde-based type
+  generation in `crux_core` 0.21. Enable this crate's `facet_typegen` feature
+  instead; the types it sends over the bridge already derive `Facet`. See
+  [Type generation](https://redbadger.github.io/crux/part-4/typegen.html).
+
+- **The types of `crux_http` are in the `crux_http` namespace.** `HttpRequest`,
+  `HttpResult`, `HttpResponse`, `HttpHeader` and `HttpError` are in this
+  namespace. Type generation makes one module for each namespace, so a shell
+  file that names one of these types must import the module:
+
+  - Swift: the target `CruxHttp`.
+  - Kotlin: the package `<package>.crux_http`.
+  - TypeScript: `shared_types/crux_http`.
+  - C#: the namespace `<Namespace>.CruxHttp`.
+
+  Nothing changes on the wire. See
+  [Type generation](https://redbadger.github.io/crux/part-4/typegen.html)
+  ([#714](https://github.com/redbadger/crux/pull/714)).
+
+### 🚀 Features
 
 - **The doc of `HttpRequest` says what the shell answers with.** `Ok` carries
   every response that arrives, whatever its status. `Err` means that no
@@ -26,13 +47,6 @@ and this project adheres to
   had to re-interpret status codes itself. Now such an effect can hand its result
   straight through and its callers handle a rejection exactly as they handle one from
   `Effect::Http`.
-
-### 💥 Breaking Changes
-
-- **The `typegen` feature is removed**, together with the serde-based type
-  generation in `crux_core` 0.21. Enable this crate's `facet_typegen` feature
-  instead; the types it sends over the bridge already derive `Facet`. See
-  [Type generation](https://redbadger.github.io/crux/part-4/typegen.html).
 
 ### ⚙️ Miscellaneous Tasks
 

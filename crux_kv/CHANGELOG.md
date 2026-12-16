@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.15.0](https://github.com/redbadger/crux/compare/crux_kv-v0.14.0...crux_kv-v0.15.0) - 2026-09-06
+## [0.15.0-rc0](https://github.com/redbadger/crux/compare/crux_kv-v0.14.0...crux_kv-v0.15.0-rc0) - 2026-12-16
 
 ### 💥 Breaking Changes
 
@@ -14,6 +14,21 @@ and this project adheres to
   generation in `crux_core` 0.21. Enable this crate's `facet_typegen` feature
   instead; the types it sends over the bridge already derive `Facet`. See
   [Type generation](https://redbadger.github.io/crux/part-4/typegen.html).
+
+- **The types of `crux_kv` are in the `crux_kv` namespace.** The operations,
+  their outputs and the types in them are in this namespace. The types of the
+  deprecated enum API are in it too. Type generation makes one module for each
+  namespace, so a shell file that names one of these types must import the
+  module:
+
+  - Swift: the target `CruxKv`.
+  - Kotlin: the package `<package>.crux_kv`.
+  - TypeScript: `shared_types/crux_kv`.
+  - C#: the namespace `<Namespace>.CruxKv`.
+
+  Nothing changes on the wire. See
+  [Type generation](https://redbadger.github.io/crux/part-4/typegen.html)
+  ([#714](https://github.com/redbadger/crux/pull/714)).
 
 ### 🚀 Features
 

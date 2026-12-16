@@ -41,14 +41,22 @@ Then check the pins around them:
 
 - [ ] **`facet`** stays at `=0.46.5`.
 - [ ] **`facet_generate`**: `crux_core`'s `facet_typegen` feature now pulls in
-      0.22.6 (it was 0.19). Change it only if your own crate depends on
-      `facet_generate`. `facet-generate-attrs` stays at 0.18.
-- [ ] **BoltFFI** moves from 0.29.3 to 0.30.1. Move all three pieces at once:
-      the `boltffi` crate (`boltffi = "=0.30.1"`), the CLI
-      (`cargo install boltffi_cli --version '=0.30.1' --locked`) and
-      `@boltffi/runtime` 0.30.1 in each web shell's `package.json`. `crux_core`
+      0.23.1 (it was 0.19). Change it only if your own crate depends on
+      `facet_generate`.
+- [ ] **`facet-generate-attrs`** moves from 0.18 to 0.19.0. If your own crate
+      depends on it, take it from the same source as `facet_generate` (both
+      from crates.io, or both from the same git revision). If not, type
+      generation cannot read a `#[facet(fg::namespace = "...")]` attribute and
+      fails with `bad attribute format`.
+- [ ] **BoltFFI** moves from 0.29.3 to 0.32.1. Move all three pieces at once:
+      the `boltffi` crate (`boltffi = "=0.32.1"`), the CLI
+      (`cargo install boltffi_cli --version '=0.32.1' --locked`) and
+      `@boltffi/runtime` 0.32.1 in each web shell's `package.json`. `crux_core`
       doesn't depend on BoltFFI, so Cargo won't catch a mismatch for you, and a
-      runtime that doesn't match the crates breaks the web shells.
+      runtime that doesn't match the crates breaks the web shells. BoltFFI 0.32
+      also needs `boltffi::scaffolding!()` once at the root of the crate, and
+      `#[boltffi::export]` on the `CoreFfi` struct as well as on its `impl`
+      block.
 
 ---
 
@@ -129,10 +137,18 @@ request.
 
 Type generation now emits more than your types: an operation-kind accessor on
 each effect, an `EffectHandler` and `EffectDispatcher`, and, when your effect
-enum has a `Render` variant, a `Core` and a `CoreBridge`. All of it is
-additive. A shell that matches on `Effect` and calls `resolve` by hand keeps
-working. A few things can still trip you up:
+enum has a `Render` variant, a `Core` and a `CoreBridge`. A shell that matches
+on `Effect` and calls `resolve` by hand keeps working. A few things can still
+trip you up:
 
+- [ ] **Capability types have their own modules.** The types of `crux_core`
+      (`RenderOperation`), `crux_http`, `crux_kv` and `crux_time` are each in
+      a namespace named after their crate, so type generation puts them in a
+      module of their own. Import that module in each shell file that names
+      one of these types: for example `import CruxHttp` in Swift,
+      `<package>.crux_http` in Kotlin, `shared_types/crux_http` in TypeScript
+      and `<Namespace>.CruxHttp` in C#. See
+      [capability types and namespaces](../part-4/typegen.md#capability-types-and-namespaces).
 - [ ] **Reserved names.** A shared type called `OperationKind`,
       `EffectHandler`, `IEffectHandler`, `EffectSink`, `IEffectSink` or
       `EffectDispatcher` in the namespace of the effect, or `Core`,
